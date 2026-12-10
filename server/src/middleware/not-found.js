@@ -1,3 +1,8 @@
+import { sendError } from '../utils/api-response.js';
+
 export function notFound(req, res) {
-  res.status(404).json({ success: false, message: `Route not found: ${req.method} ${req.originalUrl}` });
+  return sendError(res, {
+    statusCode: 404,
+    message: `Route not found: ${req.method} ${req.originalUrl}`
+  });
 }
